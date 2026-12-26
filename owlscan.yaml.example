@@ -1,0 +1,30 @@
+# Owlscan example config.
+# Copy this to owlscan.yaml and edit before running a scan.
+
+scope:
+  allowed_domains:
+    - localhost
+  allowed_paths:
+    - /
+
+auth:
+  cookie: ""          # e.g. "session=abc123"
+  headers: {}          # e.g. {"X-Api-Key": "..."}
+
+proxy:
+  mode: none           # none | single | chain | tor
+  url: ""              # used when mode is single or tor, e.g. socks5://127.0.0.1:9050
+  chain_file: proxies.txt   # used when mode is chain
+
+rate_limit:
+  requests_per_sec: 5
+  jitter_ms: [0, 0]
+
+checks:
+  - headers
+  # - cookies
+  # - cors
+  # - exposed_files
+  # - outdated_components
+  # - reflected_xss
+  # - sqli_basic
